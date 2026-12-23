@@ -1,0 +1,25 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# JavaScript
+node_modules/
+dist/
+dist-ssr/
+
+# Local data and generated debug output
+backend/storage/
+comparison_debug.json
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+.DS_Store

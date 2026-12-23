@@ -1,0 +1,478 @@
+/* Reader panel shell */
+.pdf-reader {
+  height: 100%; min-height: 0; display: flex; flex-direction: column;
+  overflow: hidden; border: 1px solid #e8e4f0; border-radius: 19px;
+  background: #fff; box-shadow: 0 14px 44px rgba(42, 33, 77, .065);
+}
+.reader-header {
+  min-height: 100px; padding: 18px 22px; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; background: #fff;
+  border-bottom: 1px solid #efedf4;
+}
+.reader-title-group { min-width: 0; display: flex; align-items: center; gap: 13px; }
+.reader-file-icon {
+  width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center;
+  border: 1px solid #e9e2fb; border-radius: 14px; background: #f5f0ff; color: #7655d9;
+}
+.reader-file-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reader-title-copy { min-width: 0; }
+.reader-eyebrow { display: block; margin-bottom: 5px; color: #9b95ad; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.reader-title-copy h1 {
+  margin: 0; overflow: hidden; color: #292541; font: 800 clamp(14px, 1.3vw, 18px) Manrope, sans-serif;
+  letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap;
+}
+.reader-title-copy p { margin: 5px 0 0; color: #9691a6; font-size: 10px; }
+.reader-open-link {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 12px; border: 1px solid #e9e3f5; border-radius: 10px;
+  color: #6f51c9; background: #fff; font-size: 10px; font-weight: 700; transition: .18s ease;
+}
+.reader-open-link:hover { background: #f7f3ff; border-color: #d9cef4; }
+
+.reader-toolbar {
+  min-height: 58px; padding: 9px 16px; display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid #ece9f2; background: #fcfbfe;
+}
+.toolbar-group { display: flex; align-items: center; gap: 7px; }
+.tool-icon-button {
+  width: 31px; height: 31px; display: grid; place-items: center;
+  border: 1px solid #e8e4ef; border-radius: 9px; background: #fff;
+  color: #615b78; font-size: 20px; line-height: 1; transition: .18s ease;
+}
+.tool-icon-button:hover:not(:disabled) { color: #6e4fc8; border-color: #d8cdf3; background: #f6f2ff; }
+.tool-icon-button:disabled { opacity: .35; cursor: not-allowed; }
+.page-input-wrap {
+  height: 31px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 9px; border: 1px solid #e9e5ef; border-radius: 9px; background: #fff;
+  color: #9a95a8; font-size: 10px;
+}
+.page-input-wrap input { width: 32px; padding: 0; border: 0; outline: 0; color: #49445f; background: transparent; font-size: 11px; font-weight: 700; text-align: center; }
+.page-input-wrap input::-webkit-inner-spin-button, .page-input-wrap input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.page-input-wrap input[type=number] { -moz-appearance: textfield; }
+.toolbar-divider { width: 1px; height: 25px; background: #eae6f0; }
+.zoom-value { min-width: 40px; color: #5d5873; font-size: 10px; font-weight: 700; text-align: center; }
+.fit-button { height: 31px; padding: 0 10px; border: 1px solid #e8e4ef; border-radius: 9px; background: #fff; color: #716b85; font-size: 10px; font-weight: 700; }
+.fit-button:hover { border-color: #d8cdf3; color: #6e4fc8; background: #f6f2ff; }
+.toolbar-spacer { flex: 1; }
+.reader-tool-hint { display: flex; align-items: center; gap: 6px; color: #9a95a9; font-size: 9px; white-space: nowrap; }
+.hint-sparkle { color: #8665dd; font-size: 14px; }
+
+.pdf-page-area {
+  position: relative; flex: 1; min-height: 0; overflow: auto;
+  padding: 28px 22px 36px; display: flex; flex-direction: column; align-items: center;
+  background: #f0eff5; scrollbar-width: thin; scrollbar-color: #d8d0e9 transparent;
+}
+.pdf-page-area .react-pdf__Document { width: 100%; display: flex; justify-content: center; }
+.pdf-page-area .react-pdf__Page {
+  position: relative; margin: 0 auto; overflow: hidden; background: #fff;
+  border-radius: 2px; box-shadow: 0 8px 30px rgba(34, 29, 54, .16);
+}
+.pdf-page-area .react-pdf__Page canvas { display: block; max-width: 100%; height: auto !important; }
+.pdf-message { min-height: 260px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #8b859e; font-size: 12px; }
+.pdf-error { color: #b84f5c; }
+.loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #8665dd; box-shadow: 0 0 0 5px #e9e2fb; }
+
+/* Preserve the official React-PDF text and annotation layer layout. */
+.react-pdf__Page .textLayer ::selection { background: rgba(125, 95, 220, .30); }
+
+.reader-footer {
+  min-height: 38px; padding: 0 18px; display: flex; align-items: center;
+  justify-content: space-between; border-top: 1px solid #efedf4; background: #fff;
+  color: #a09bad; font-size: 9px;
+}
+.reader-footer > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.reader-footer .footer-live-dot { width: 6px; height: 6px; box-shadow: none; }
+.reader-footer strong { color: #7860bd; font-weight: 700; }
+
+/* Contextual selection actions */
+.selection-toolbar {
+  position: fixed; z-index: 1000; width: max-content; max-width: min(360px, calc(100vw - 20px));
+  padding: 11px; border: 1px solid #e8e1f6; border-radius: 15px;
+  background: rgba(255,255,255,.98); box-shadow: 0 14px 40px rgba(38,29,75,.2);
+  backdrop-filter: blur(14px); animation: selectionToolbarIn .16s ease-out;
+}
+.selection-toolbar-label { display: block; margin: 0 0 9px 3px; color: #8a849f; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
+.selection-toolbar-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.selection-toolbar button {
+  padding: 8px 10px; border: 1px solid #e8e1f6; border-radius: 9px;
+  background: #f7f4ff; color: #694bc4; font-size: 10px; font-weight: 700; transition: .18s ease;
+}
+.selection-toolbar button:hover { transform: translateY(-1px); border-color: #7555d5; background: #7555d5; color: #fff; }
+@keyframes selectionToolbarIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 600px) {
+  .reader-header { min-height: 86px; padding: 13px; }
+  .reader-file-icon { width: 37px; height: 37px; flex-basis: 37px; }
+  .reader-title-copy p { display: none; }
+  .reader-open-link { padding: 8px; font-size: 9px; }
+  .reader-toolbar { gap: 8px; padding-inline: 10px; }
+  .reader-tool-hint { display: none; }
+  .toolbar-spacer { display: none; }
+  .pdf-page-area { padding: 18px 8px 26px; }
+}
+
+/* ================================
+   PERSONAL KNOWLEDGE ANNOTATIONS
+================================ */
+
+.annotation-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(28, 17, 48, 0.48);
+  backdrop-filter: blur(5px);
+}
+
+.annotation-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #eee5fa;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(46, 20, 80, 0.2);
+  color: #291342;
+}
+
+.annotation-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.annotation-modal-header h2 {
+  margin: 8px 0 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #291342;
+}
+
+.annotation-close-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #eee5fa;
+  border-radius: 10px;
+  background: #fff;
+  color: #75618d;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.annotation-close-button:hover {
+  background: #f6edff;
+  color: #9000ef;
+}
+
+.annotation-selected-text {
+  margin-bottom: 24px;
+  padding: 17px;
+  border: 1px solid #eee5fa;
+  border-radius: 14px;
+  background: #faf7ff;
+}
+
+.annotation-selected-text span {
+  display: block;
+  margin-bottom: 10px;
+  color: #8c789f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.annotation-selected-text p {
+  margin: 0;
+  color: #49365e;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.annotation-field {
+  margin-bottom: 22px;
+}
+
+.annotation-field label {
+  display: block;
+  margin-bottom: 10px;
+  color: #49365e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.annotation-field textarea,
+.annotation-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #e8def3;
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: #291342;
+  font: inherit;
+  font-size: 14px;
+}
+
+.annotation-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.annotation-field textarea:focus,
+.annotation-field select:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+}
+
+.highlight-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.highlight-color-option {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #e5d9f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.highlight-color-option:hover {
+  transform: scale(1.12);
+}
+
+.highlight-color-option.selected {
+  box-shadow: 0 0 0 2px #8b19e8;
+  transform: scale(1.08);
+}
+
+.annotation-save-error {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #c62828;
+  font-size: 13px;
+}
+
+.annotation-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.annotation-cancel-button,
+.annotation-save-button {
+  padding: 12px 18px;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.annotation-cancel-button {
+  border: 1px solid #e8def3;
+  background: #fff;
+  color: #685477;
+}
+
+.annotation-cancel-button:hover {
+  background: #f8f4fc;
+}
+
+.annotation-save-button {
+  border: 1px solid #8b19e8;
+  background: linear-gradient(135deg, #a020f0, #7655d9);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(139, 25, 232, 0.18);
+}
+
+.annotation-save-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(139, 25, 232, 0.25);
+}
+
+.annotation-save-button:disabled,
+.annotation-cancel-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .annotation-modal {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .annotation-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .annotation-modal-actions button {
+    width: 100%;
+  }
+}
+
+
+/* Fit the complete PDF page inside the reader viewport. */
+.pdf-page-area {
+  overflow: hidden !important;
+  padding: 14px !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-page-area > .react-pdf__Document {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-page-area .react-pdf__Page {
+  flex: 0 0 auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pdf-page-area .react-pdf__Page canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .pdf-page-area {
+    padding: 8px !important;
+  }
+}
+
+/* ==========================================
+   READMIND AI — COMFORTABLE PDF READING
+========================================== */
+
+.pdf-page-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+
+  /* Allow scrolling when a page is taller than the panel */
+  overflow: auto !important;
+
+  padding: 24px 20px 30px !important;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  background: #f0eff5;
+
+  scrollbar-width: thin;
+  scrollbar-color: #d8d0e9 transparent;
+}
+
+.pdf-page-area > .react-pdf__Document {
+  width: 100%;
+  min-height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.pdf-page-area .react-pdf__Page {
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin: 0 auto;
+
+  background: #fff;
+  overflow: hidden;
+
+  box-shadow: 0 8px 30px rgba(34, 29, 54, 0.16);
+}
+
+.pdf-page-area .react-pdf__Page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Keep text selection functional */
+.pdf-page-area .react-pdf__Page .textLayer {
+  user-select: text;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .pdf-page-area {
+    padding: 14px 8px 22px !important;
+  }
+}
+
+/* Saved PDF highlight colours */
+
+::highlight(readmind-yellow) {
+  background-color: rgba(255, 241, 118, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-green) {
+  background-color: rgba(165, 230, 176, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-blue) {
+  background-color: rgba(168, 216, 255, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-pink) {
+  background-color: rgba(255, 182, 213, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-purple) {
+  background-color: rgba(216, 180, 254, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-orange) {
+  background-color: rgba(255, 208, 155, 0.85);
+  color: inherit;
+}
+
+::highlight(readmind-red) {
+  background-color: rgba(255, 170, 170, 0.85);
+  color: inherit;
+}
+
+/* Improve text visibility inside saved PDF highlights */
+
+::highlight(readmind-yellow),
+::highlight(readmind-green),
+::highlight(readmind-blue),
+::highlight(readmind-pink),
+::highlight(readmind-purple),
+::highlight(readmind-orange),
+::highlight(readmind-red) {
+  color: #21152f !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}

@@ -1,0 +1,583 @@
+
+.memory-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 42px 44px;
+  color: #281b42;
+}
+
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.memory-header h1 {
+  margin: 15px 0 8px;
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.memory-header p,
+.memory-overview-heading p,
+.memory-list-heading p {
+  margin: 0;
+  color: #89809e;
+  font-size: 15px;
+}
+
+.memory-page .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #a000ed;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+.memory-refresh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 19px;
+  border: 1px solid #eee5f7;
+  border-radius: 12px;
+  background: #fff;
+  color: #65517f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.memory-refresh:hover {
+  border-color: #c68bff;
+  color: #9900ed;
+  background: #fcf8ff;
+}
+
+.memory-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Statistics */
+
+.memory-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.memory-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 108px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #eee8f5;
+  border-radius: 17px;
+}
+
+.memory-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 49px;
+  height: 49px;
+  border-radius: 14px;
+}
+
+.memory-stat-icon.purple {
+  background: #f3e5ff;
+  color: #9900eb;
+}
+
+.memory-stat-icon.orange {
+  background: #fff5d8;
+  color: #d99b00;
+}
+
+.memory-stat-icon.red {
+  background: #ffe9ed;
+  color: #e34d76;
+}
+
+.memory-stat-icon.green {
+  background: #e4f9ed;
+  color: #0eaa65;
+}
+
+.memory-stat-card span {
+  display: block;
+  margin-bottom: 5px;
+  color: #8e85a1;
+  font-size: 13px;
+}
+
+.memory-stat-card strong {
+  color: #281b42;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+/* Overview */
+
+.memory-overview {
+  margin-bottom: 29px;
+  padding: 25px 28px;
+  border: 1px solid #eee8f5;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.memory-overview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.memory-overview-heading h2,
+.memory-list-heading h2 {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.memory-period {
+  padding: 9px 13px;
+  border: 1px solid #eee3fa;
+  border-radius: 9px;
+  color: #8952bc;
+  background: #faf5ff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.memory-progress-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 27px;
+}
+
+.memory-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #716783;
+  font-size: 13px;
+}
+
+.memory-progress-label strong {
+  color: #34244d;
+}
+
+.memory-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f1edf6;
+}
+
+.memory-progress-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.orange-fill {
+  background: #e8a72c;
+}
+
+.green-fill {
+  background: #21b879;
+}
+
+.purple-fill {
+  background: #a34bea;
+}
+
+/* Filters */
+
+.memory-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 29px 0;
+}
+
+.memory-filters button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #eee6f5;
+  border-radius: 11px;
+  background: #fff;
+  color: #756a88;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.memory-filters button:hover {
+  border-color: #d4a5ff;
+  color: #9200e8;
+}
+
+.memory-filters button.selected {
+  border-color: #e2c5ff;
+  background: #f5e9ff;
+  color: #9400e9;
+  font-weight: 700;
+}
+
+.memory-filters button span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Annotation list */
+
+.memory-list-heading {
+  margin-bottom: 17px;
+}
+
+.memory-annotation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.memory-annotation-card {
+  display: flex;
+  gap: 19px;
+  padding: 23px 25px;
+  border: 1px solid #eee8f5;
+  border-radius: 16px;
+  background: #fff;
+  transition: 0.2s ease;
+}
+
+.memory-annotation-card:hover {
+  border-color: #d9b7f5;
+  box-shadow: 0 8px 24px rgba(67, 32, 100, 0.045);
+}
+
+.memory-annotation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+.memory-annotation-icon.highlight {
+  background: #fff5d9;
+  color: #c99400;
+}
+
+.memory-annotation-icon.note {
+  background: #edf2ff;
+  color: #6579f8;
+}
+
+.memory-annotation-icon.bookmark {
+  background: #ffedf5;
+  color: #e54e9b;
+}
+
+.memory-annotation-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.memory-annotation-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+
+.memory-type,
+.memory-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.memory-type.highlight {
+  background: #fff5d9;
+  color: #a77c00;
+}
+
+.memory-type.note {
+  background: #edf2ff;
+  color: #526ce5;
+}
+
+.memory-type.bookmark {
+  background: #ffedf5;
+  color: #d63f8b;
+}
+
+.memory-status.status-never {
+  background: #fff4e4;
+  color: #bb7915;
+}
+
+.memory-status.status-revision {
+  background: #ffe9ed;
+  color: #d34465;
+}
+
+.memory-status.status-frequent {
+  background: #f1e9ff;
+  color: #8950d6;
+}
+
+.memory-status.status-recent {
+  background: #e5f8ed;
+  color: #15945a;
+}
+
+.memory-annotation-text {
+  margin: 0 0 16px;
+  color: #38284f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.memory-annotation-meta {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  flex-wrap: wrap;
+  color: #9288a3;
+  font-size: 12px;
+}
+
+.memory-annotation-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memory-visibility {
+  margin-top: 13px;
+  color: #9589a8;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+/* Empty and loading states */
+
+.memory-empty,
+.memory-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 35px;
+  border: 1px solid #eee8f5;
+  border-radius: 17px;
+  background: #fff;
+  text-align: center;
+}
+
+.memory-empty svg,
+.memory-state > svg {
+  margin-bottom: 15px;
+  color: #a000ed;
+}
+
+.memory-empty h3,
+.memory-state h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.memory-empty p,
+.memory-state p {
+  max-width: 420px;
+  color: #9186a2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.memory-error > svg {
+  color: #dc4568;
+}
+
+.memory-primary-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #9700e9;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.memory-primary-button:hover {
+  background: #7900c5;
+}
+
+.memory-spinner {
+  animation: memory-spin 1s linear infinite;
+}
+
+@keyframes memory-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.memory-disclaimer {
+  margin: 24px 0 0;
+  color: #9389a3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .memory-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .memory-progress-list {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+}
+
+@media (max-width: 650px) {
+  .memory-page {
+    padding: 25px 17px;
+  }
+
+  .memory-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memory-header h1 {
+    font-size: 29px;
+  }
+
+  .memory-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .memory-stat-card {
+    min-height: 90px;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .memory-stat-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .memory-stat-card strong {
+    font-size: 22px;
+  }
+
+  .memory-stat-card span {
+    font-size: 11px;
+  }
+
+  .memory-overview {
+    padding: 19px;
+  }
+
+  .memory-overview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memory-filters {
+    gap: 8px;
+  }
+
+  .memory-filters button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .memory-annotation-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .memory-annotation-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .memory-annotation-meta {
+    gap: 11px;
+  }
+}
+
+/* Open in reader button */
+.memory-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: 1px solid #a000ed;
+  border-radius: 10px;
+  background: #a000ed;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.memory-open-button:hover:not(:disabled) {
+  background: #7900c5;
+  border-color: #7900c5;
+  box-shadow: 0 5px 14px rgba(160, 0, 237, 0.18);
+  transform: translateY(-1px);
+}
+
+.memory-open-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.memory-open-button svg {
+  transition: transform 0.2s ease;
+}
+
+.memory-open-button:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
